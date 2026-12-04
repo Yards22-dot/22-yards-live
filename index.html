@@ -438,6 +438,26 @@ async function loadCricketStream() {
 }
 
 loadCricketStream();
+ 
+function shareCricketStream() {
+  const url = new URL(window.location.href);
+  const matchId = url.searchParams.get("id") || "live";
+
+  const shareUrl = url.origin + url.pathname + "?id=" + encodeURIComponent(matchId);
+
+  if (navigator.share) {
+    navigator.share({
+      title: "22 Yards Live - Cricket",
+      text: "Watch this cricket match on 22 Yards Live!",
+      url: shareUrl
+    });
+  } else {
+    navigator.clipboard.writeText(shareUrl)
+      .then(() => alert("Match link copied!"))
+      .catch(() => prompt("Copy this match link:", shareUrl));
+  }
+}
+ 
 </script>
 
 <body>
