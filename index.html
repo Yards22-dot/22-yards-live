@@ -397,6 +397,42 @@ footer strong{color:var(--white)}
 </style>
 </head>
 
+<script>
+async function loadCricketStream() {
+  const message = document.getElementById("playerMessage");
+  const player = document.getElementById("livePlayer");
+  const matchName = document.getElementById("matchName");
+
+  try {
+    const response = await fetch("./streams.json");
+    if (!response.ok) throw new Error("Stream settings not found");
+
+    const data = await response.json();
+
+    matchName.textContent = data.match || "No match selected";
+
+    if (data.status !== "live" || !data.streamUrl) {
+      message.innerHTML = "<div style='font-size:42px'>🏏</div><h3>No live match right now</h3><p>Check back when an authorised stream is available.</p>";
+      return;
+    }
+
+    if (data.type === "mp4") {
+      player.src = data.streamUrl;
+      player.style.display = "block";
+      message.style.display = "none";
+      return;
+    }
+
+    message.innerHTML = "<h3>Stream source needs to be connected</h3><p>We will configure the authorised HLS player next.</p>";
+
+  } catch (error) {
+    message.innerHTML = "<h3>Unable to load stream settings</h3><p>Please try again later.</p>";
+  }
+}
+
+loadCricketStream();
+</script>
+
 <body>
 
 <header>
