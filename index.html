@@ -405,6 +405,7 @@ footer strong{color:var(--white)}
 </head>
 
 <script>
+
 async function loadCricketStream() {
   const message = document.getElementById("playerMessage");
   const player = document.getElementById("livePlayer");
@@ -412,31 +413,45 @@ async function loadCricketStream() {
 
   try {
     const response = await fetch("./streams.json");
-    if (!response.ok) throw new Error("Stream settings not found");
+    if (!response.ok) throw new Error("Settings not found");
 
     const data = await response.json();
+    const matchId = new URLSearchParams(window.location.search).get("id");
 
-    matchName.textContent = data.match || "No match selected";
+    const match = data.matches.find(item => item.id === matchId);
 
-    if (data.status !== "live" || !data.streamUrl) {
-      message.innerHTML = "<div style='font-size:42px'>🏏</div><h3>No live match right now</h3><p>Check back when an authorised stream is available.</p>";
+    if (!match) {
+      matchName.textContent = "No match selected";
+      message.innerHTML = "<h3>Match not found</h3><p>Open a valid match link.</p>";
       return;
     }
 
-    if (data.type === "mp4") {
-      player.src = data.streamUrl;
+    matchName.textContent = match.name;
+
+    if (match.status !== "live" || !match.streamUrl) {
+      message.innerHTML = "<div style='font-size:42px'>🏏</div><h3>" +
+        match.name + "</h3><p>Match listed. Authorised stream link is not connected yet.</p>";
+      return;
+    }
+
+    if (match.type === "iframe") {
+      const frame = document.createElement("iframe");
+      frame.src = match.streamUrl;
+      frame.allowFullscreen = true;
+      frame.style.cssText = "width:100%;height:100%;border:0;";
+      player.parentElement.replaceChild(frame, player);
+      message.style.display = "none";
+    } else if (match.type === "mp4") {
+      player.src = match.streamUrl;
       player.style.display = "block";
       message.style.display = "none";
-      return;
     }
 
-    message.innerHTML = "<h3>Stream source needs to be connected</h3><p>We will configure the authorised HLS player next.</p>";
-
   } catch (error) {
-    message.innerHTML = "<h3>Unable to load stream settings</h3><p>Please try again later.</p>";
+    message.innerHTML = "<h3>Unable to load match</h3><p>Please try again later.</p>";
   }
-}
-
+ }
+ 
 loadCricketStream();
  
 function shareCricketStream() {
