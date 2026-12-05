@@ -733,26 +733,58 @@ alert("Copy this website link: "+location.href);
 </script>
 <script src="https://cdn.jsdelivr.net/npm/shaka-player@5.3.5/dist/shaka-player.compiled.js"></script>
 
+
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
   const video = document.getElementById('livePlayer');
   const message = document.getElementById('playerMessage');
+  const matchName = document.getElementById('matchName');
 
   if (!video || !message) return;
 
   if (!window.shaka) {
-    message.innerHTML = 'Player library could not load. Please refresh.';
+    message.textContent = 'Player library could not load.';
     return;
   }
 
   shaka.polyfill.installAll();
 
-  if (shaka.Player.isBrowserSupported()) {
-    message.innerHTML = '🏏 22 Yards Live Player Ready';
-  } else {
-    message.innerHTML = 'Your browser does not support this player.';
+  if (!shaka.Player.isBrowserSupported()) {
+    message.textContent = 'Your browser does not support this player.';
+    return;
+  }
+
+  try {
+    const response = await fetch('./streams.json');
+    if (!response.ok) throw new Error('Could not load streams.json');
+
+    const data = await response.json();
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id') || 'demo';
+
+    const match = data.matches.find(item => item.id === id);
+
+    if (!match) {
+      message.textContent = 'Match not found.';
+      return;
+    }
+
+    if (matchName) matchName.textContent = match.name;
+
+    message.textContent = 'Loading match...';
+
+    const player = new shaka.Player(video);
+    await player.load(match.stream);
+
+    video.style.display = 'block';
+    message.style.display = 'none';
+
+  } catch (error) {
+    console.error(error);
+    message.textContent = 'Unable to load this match. Check the stream URL.';
   }
 });
-</script>
+     </script>
+ 
 </body>
 </html>
