@@ -729,6 +729,28 @@ alert("Copy this website link: "+location.href);
 }
 
 </script>
+<script src="https://cdn.jsdelivr.net/npm/shaka-player@5.3.5/dist/shaka-player.compiled.js"></script>
 
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const video = document.getElementById('livePlayer');
+  const message = document.getElementById('playerMessage');
+
+  if (!video || !message) return;
+
+  if (!window.shaka) {
+    message.innerHTML = 'Player library could not load. Please refresh.';
+    return;
+  }
+
+  shaka.polyfill.installAll();
+
+  if (shaka.Player.isBrowserSupported()) {
+    message.innerHTML = '🏏 22 Yards Live Player Ready';
+  } else {
+    message.innerHTML = 'Your browser does not support this player.';
+  }
+});
+</script>
 </body>
 </html>
