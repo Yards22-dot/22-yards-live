@@ -56,19 +56,19 @@
 <section class="hero"><div><div class="eyebrow">The game never stops</div><h1>EVERY BALL.<br><span>EVERY STORY.</span></h1><p>Your cricket destination for cricket channels and upcoming match fixtures.</p><div class="actions"><a class="btn" href="#channels">Explore channels&nbsp; →</a><a class="btn secondary" href="#fixtures">View schedule</a></div></div><div class="hero-art"><div class="stadium"></div><strong>THE WORLD OF CRICKET, <em>ALL IN ONE PLACE.</em></strong></div></section>
 <section class="section" id="channels">
   <div class="sectionhead"><div><div class="eyebrow">Channel directory</div><h2>TV channels</h2><div class="sub">Channel names and available metadata from the external JSON feed.</div></div><a class="navtag" href="https://footxcrate.pages.dev/id.json" target="_blank" rel="noopener">VIEW SOURCE ↗</a></div>
-  <div class="channel-tools"><input id="channelSearch" class="channel-search" type="search" placeholder="Search channels..." aria-label="Search channels"></div>
-  <div id="channelState" class="channel-state" role="status">Loading channel directory…</div>
-  <div id="channelList" class="channel-list"></div>
   <section id="channelPlayer" class="player-panel" aria-label="Channel video player">
+    <video id="channelVideo" class="player-video" controls playsinline preload="metadata"></video>
     <div class="player-head"><div><div class="eyebrow">Authorised playback</div><h3 id="selectedChannelName">Select a channel</h3></div><button id="closePlayer" class="tab" type="button">Close ✕</button></div>
     <p class="sub">Enter an HLS (.m3u8) or DASH (.mpd) stream URL that you own or are licensed to distribute.</p>
     <form id="playerForm" class="player-form">
       <input id="streamUrl" class="player-url" type="url" placeholder="https://your-authorised-stream.example/manifest.m3u8" aria-label="Authorised stream URL" required>
       <button class="btn" type="submit">Play stream →</button>
     </form>
-    <video id="channelVideo" class="player-video" controls playsinline preload="metadata"></video>
     <div id="playerStatus" class="channel-state" role="status">No stream loaded. Choose a channel and enter your authorised stream URL.</div>
   </section>
+  <div class="channel-tools"><input id="channelSearch" class="channel-search" type="search" placeholder="Search channels..." aria-label="Search channels"></div>
+  <div id="channelState" class="channel-state" role="status">Loading channel directory…</div>
+  <div id="channelList" class="channel-list"></div>
 </section>
 
 
