@@ -57,6 +57,24 @@
 .telegram-popup .tg-dismiss{margin-top:12px;padding:9px 16px;border:0;background:transparent;color:#aebed0;font-size:13px}
 @media(max-width:540px){.telegram-popup{padding:26px 20px 20px}}
 
+
+/* Keep the hero photo's face visible on narrow screens. */
+@media(max-width:800px){
+  .hero{background-position:center 12%;gap:16px}
+  .hero-art{
+    width:88%;
+    min-height:145px;
+    margin:0 0 0 auto;
+    padding:18px 22px;
+    align-items:center;
+  }
+  .hero-art strong{max-width:100%;font-size:clamp(19px,4.8vw,24px);line-height:1.12}
+}
+@media(max-width:540px){
+  .hero{min-height:0;padding:30px 20px 22px;background-position:56% 12%}
+  .hero-art{width:92%;min-height:125px;padding:16px 18px}
+}
+
 </style>
 </head>
 <body>
