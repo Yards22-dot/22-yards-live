@@ -60,12 +60,7 @@
     <iframe id="channelEmbed" class="player-embed" src="https://cxc45.pages.dev/jtv1?id=892" title="Live channel player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     <video id="channelVideo" class="player-video" controls playsinline preload="metadata"></video>
     <div class="player-head"><div><div class="eyebrow">Authorised playback</div><h3 id="selectedChannelName">Channel 892</h3></div><button id="closePlayer" class="tab" type="button">Close ✕</button></div>
-    <p class="sub">Enter an HLS (.m3u8) or DASH (.mpd) stream URL that you own or are licensed to distribute.</p>
-    <form id="playerForm" class="player-form">
-      <input id="streamUrl" class="player-url" type="url" placeholder="https://your-authorised-stream.example/manifest.m3u8" aria-label="Authorised stream URL" required>
-      <button class="btn" type="submit">Play stream →</button>
-    </form>
-    <div id="playerStatus" class="channel-state" role="status">No stream loaded. Choose a channel and enter your authorised stream URL.</div>
+    <div id="playerStatus" class="channel-state" role="status">Channel player</div>
   </section>
   <div class="channel-tools"><input id="channelSearch" class="channel-search" type="search" placeholder="Search channels..." aria-label="Search channels"></div>
   <div id="channelState" class="channel-state" role="status">Loading channel directory…</div>
@@ -219,7 +214,6 @@ fetch(channelFeedUrl,{cache:'no-store'})
 
 const playerPanel=document.getElementById('channelPlayer');
 const selectedChannelName=document.getElementById('selectedChannelName');
-const streamUrlInput=document.getElementById('streamUrl');
 const channelVideo=document.getElementById('channelVideo');
 const playerStatus=document.getElementById('playerStatus');
 let hlsInstance=null,dashInstance=null;
@@ -235,32 +229,5 @@ function stopCurrentStream(){
   channelVideo.pause();channelVideo.removeAttribute('src');channelVideo.load();
 }
 document.getElementById('closePlayer').addEventListener('click',()=>{stopCurrentStream();playerPanel.classList.remove('open');});
-document.getElementById('playerForm').addEventListener('submit',async event=>{
-  event.preventDefault();
-  const url=streamUrlInput.value.trim();
-  if(!url)return;
-  if(!/^https:\/\//i.test(url)){playerStatus.textContent='Please enter a secure HTTPS stream URL.';return;}
-  stopCurrentStream();
-  document.getElementById('channelEmbed').style.display='none';
-  channelVideo.style.display='block';
-  const clean=url.split('?')[0].toLowerCase();
-  try{
-    if(clean.endsWith('.m3u8')){
-      if(channelVideo.canPlayType('application/vnd.apple.mpegurl')){
-        channelVideo.src=url;
-      }else if(window.Hls&&Hls.isSupported()){
-        hlsInstance=new Hls();hlsInstance.loadSource(url);hlsInstance.attachMedia(channelVideo);
-        hlsInstance.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)playerStatus.textContent='Playback failed. Check the stream URL, CORS settings and stream permissions.';});
-      }else{throw new Error('HLS playback is not supported in this browser.');}
-    }else if(clean.endsWith('.mpd')){
-      if(!window.dashjs)throw new Error('DASH player library did not load. Refresh and try again.');
-      dashInstance=dashjs.MediaPlayer().create();dashInstance.initialize(channelVideo,url,true);
-      dashInstance.on(dashjs.MediaPlayer.events.ERROR,()=>{playerStatus.textContent='DASH playback failed. Check the URL, CORS settings and stream permissions.';});
-    }else{throw new Error('Use an HLS .m3u8 or DASH .mpd URL.');}
-    playerStatus.textContent='Stream loaded. Press play. Playback requires a valid, authorised stream and appropriate CORS access.';
-    channelVideo.play().catch(()=>{});
-  }catch(error){playerStatus.textContent=error.message;}
-});
-
 </script>
 </body></html>
