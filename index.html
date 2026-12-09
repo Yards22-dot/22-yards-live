@@ -39,6 +39,12 @@
 .fixture-format{font-size:10px;font-weight:850;letter-spacing:.5px;color:#d4e0ed;border:1px solid #344d66;padding:5px 8px;border-radius:7px;white-space:nowrap}
 .fixture-empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
 @media(max-width:540px){.fixture-row{grid-template-columns:66px 1fr;gap:9px;padding:12px}.fixture-format{grid-column:2;justify-self:start}.fixture-time{font-size:11px}}
+
+.score-empty{padding:30px 20px;text-align:center;border:1px solid var(--line);border-radius:16px;background:radial-gradient(ellipse at 50% 0%,#1b3a57 0,transparent 68%),linear-gradient(145deg,#102238,#0b1928)}
+.score-empty-icon{font-size:34px;margin-bottom:8px}.score-empty h3{font-size:23px;margin:5px 0}.score-empty p{max-width:540px;margin:8px auto 16px;color:var(--muted)}
+.score-pills{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:14px 0 18px}.score-pills span{border:1px solid #38516a;padding:5px 9px;border-radius:30px;color:#d7e5f3;font-size:10px;font-weight:800}
+.score-source{display:inline-flex;justify-content:center}.score-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:13px;color:var(--muted);font-size:12px}.score-links a:hover,.news-link:hover b{color:var(--gold)}
+.news-link{display:block;transition:transform .15s,border-color .15s}.news-link:hover{transform:translateY(-2px);border-color:#52708e}.news-link b{font-size:12px;color:#ff737a}
 </style>
 </head>
 <body>
@@ -46,7 +52,16 @@
 <header><div class="wrap nav"><a class="brand" href="#"><span class="logo">🏏</span><span>22 YARDS LIVE<small>CRICKET. EVERY BALL.</small></span></a><nav class="links"><a class="active" href="#home">Home</a><a href="#live">Live Scores</a><a href="#fixtures">Fixtures</a><a href="#news">News</a></nav><a class="navtag" href="#fixtures">MATCH CENTRE ↗</a></div></header>
 <main id="home" class="wrap">
 <section class="hero"><div><div class="eyebrow">The game never stops</div><h1>EVERY BALL.<br><span>EVERY STORY.</span></h1><p>Your cricket destination for live match coverage, upcoming fixtures, scorecards and the stories shaping the game.</p><div class="actions"><a class="btn" href="#live">Explore live cricket&nbsp; →</a><a class="btn secondary" href="#fixtures">View schedule</a></div></div><div class="hero-art"><div class="stadium"></div><strong>THE WORLD OF CRICKET, <em>ALL IN ONE PLACE.</em></strong></div></section>
-<section class="section" id="live"><div class="sectionhead"><div><div class="eyebrow">Match centre</div><h2>Live cricket</h2><div class="sub">Follow the action as it happens.</div></div><span class="navtag"><i class="pulse"></i> LIVE CENTRE</span></div><div class="empty"><b>Live match data will appear here</b>Connect a licensed cricket scores data provider to show verified live scores and match status.</div></section>
+<section class="section" id="live">
+  <div class="sectionhead"><div><div class="eyebrow">Match centre</div><h2>Live cricket scores</h2><div class="sub">A clean home for live scores, results and match status.</div></div><span class="navtag"><i class="pulse"></i> LIVE CENTRE</span></div>
+  <div class="score-empty">
+    <div class="score-empty-icon">🏏</div><div class="eyebrow">LIVE SCOREBOARD</div><h3>Every run. Every wicket.</h3>
+    <p>Live scorecards will appear here when a licensed cricket data API is connected. We won't display made-up or unverified scores.</p>
+    <div class="score-pills"><span>TEST</span><span>ODI</span><span>T20</span><span>WOMEN'S CRICKET</span></div>
+    <a class="btn score-source" href="https://www.espncricinfo.com/live-cricket-score" target="_blank" rel="noopener">Check live scores ↗</a>
+  </div>
+  <div class="score-links"><a href="https://www.espncricinfo.com/series" target="_blank" rel="noopener">Series & results ↗</a><a href="https://www.icc-cricket.com/rankings" target="_blank" rel="noopener">ICC rankings ↗</a><a href="https://www.bcci.tv/" target="_blank" rel="noopener">BCCI ↗</a></div>
+</section>
 
 <section class="section" id="channels">
   <div class="sectionhead"><div><div class="eyebrow">Channel directory</div><h2>TV channels</h2><div class="sub">Channel names and available metadata from the external JSON feed.</div></div><a class="navtag" href="https://footxcrate.pages.dev/id.json" target="_blank" rel="noopener">VIEW SOURCE ↗</a></div>
@@ -76,7 +91,13 @@
   <p class="notice">Schedule information is compiled from published fixtures and may change. Check the match organiser for final timings and venue updates.</p>
 </section>
 <section class="section"><div class="sectionhead"><div><div class="eyebrow">More than a scoreboard</div><h2>Inside 22 Yards</h2></div></div><div class="featuregrid"><article class="feature"><div class="ico">📊</div><b>Scorecards</b><p>Batting, bowling and innings breakdowns.</p></article><article class="feature"><div class="ico">🗓️</div><b>Fixtures</b><p>Upcoming matches and tournament schedules.</p></article><article class="feature"><div class="ico">📰</div><b>Cricket news</b><p>Latest stories, updates and match reports.</p></article><article class="feature"><div class="ico">🏆</div><b>Points tables</b><p>Standings, results and tournament progress.</p></article></div></section>
-<section class="section" id="news"><div class="sectionhead"><div><div class="eyebrow">From around the game</div><h2>Latest cricket stories</h2><div class="sub">A home for headlines, analysis and updates.</div></div></div><div class="newsbox"><article class="news"><span>NEWSROOM</span><h3>Cricket updates, all in one place</h3><p>Connect a trusted news source to publish current headlines and match reports.</p></article><article class="news"><span>FEATURES</span><h3>Numbers behind the game</h3><p>Player records, team stats and tournament insights coming soon.</p></article></div></section>
+<section class="section" id="news"><div class="sectionhead"><div><div class="eyebrow">From around the game</div><h2>Cricket newsroom</h2><div class="sub">Follow trusted cricket coverage and official updates.</div></div></div>
+  <div class="newsbox">
+    <a class="news news-link" href="https://www.espncricinfo.com/" target="_blank" rel="noopener"><span>CRICKET NEWS</span><h3>ESPNcricinfo</h3><p>Match reports, analysis, interviews and cricket features.</p><b>Visit newsroom ↗</b></a>
+    <a class="news news-link" href="https://www.cricbuzz.com/" target="_blank" rel="noopener"><span>SCORES & STORIES</span><h3>Cricbuzz</h3><p>Cricket coverage, scorecards, commentary and news.</p><b>Visit Cricbuzz ↗</b></a>
+    <a class="news news-link" href="https://www.icc-cricket.com/news" target="_blank" rel="noopener"><span>OFFICIAL UPDATES</span><h3>International Cricket Council</h3><p>Official international cricket news, tournaments and announcements.</p><b>Visit ICC newsroom ↗</b></a>
+    <a class="news news-link" href="https://www.bcci.tv/news" target="_blank" rel="noopener"><span>INDIAN CRICKET</span><h3>BCCI News</h3><p>Official India team announcements and Board updates.</p><b>Visit BCCI newsroom ↗</b></a>
+  </div></section>
 <p class="notice">Streaming note: video coverage will be available for streams you own or are authorized to distribute. Live scores, schedules and news require reliable data sources.</p>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> 22 Yards Live. Made for cricket fans.</span><span>Cricket. Every ball. Every story.</span></div></footer>
