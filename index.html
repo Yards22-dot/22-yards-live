@@ -47,11 +47,32 @@
 .news-link{display:block;transition:transform .15s,border-color .15s}.news-link:hover{transform:translateY(-2px);border-color:#52708e}.news-link b{font-size:12px;color:#ff737a}
 
 .json-feed-note{margin:8px 0 0;color:var(--muted);font-size:11px}
+
+.telegram-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(2,8,15,.78);backdrop-filter:blur(7px)}
+.telegram-popup{width:min(420px,100%);position:relative;text-align:center;padding:30px 24px 24px;border:1px solid #34516d;border-radius:18px;background:linear-gradient(145deg,#142b43,#091726);box-shadow:0 24px 80px #0009}
+.telegram-popup .tg-icon{width:58px;height:58px;margin:0 auto 13px;border-radius:18px;display:grid;place-items:center;background:#168bd0;font-size:29px}
+.telegram-popup h2{margin:0 0 8px;font-size:25px;letter-spacing:-.6px}
+.telegram-popup p{margin:0 0 20px;color:#aebed0;font-size:14px}
+.telegram-popup .tg-join{display:block;width:100%;padding:13px 16px;border-radius:10px;background:#229ed9;color:white;font-weight:850;text-decoration:none}
+.telegram-popup .tg-dismiss{margin-top:12px;padding:9px 16px;border:0;background:transparent;color:#aebed0;font-size:13px}
+@media(max-width:540px){.telegram-popup{padding:26px 20px 20px}}
+
 </style>
 </head>
 <body>
 <div class="topbar"><div class="wrap topinner"><span><i class="pulse"></i>YOUR CRICKET HOME</span><span>Fixtures • Channels • Cricket</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#"><span class="logo">🏏</span><span>22 YARDS LIVE<small>CRICKET. EVERY BALL.</small></span></a><nav class="links"><a class="active" href="#home">Home</a><a href="#channels">Channels</a><a href="#fixtures">Fixtures</a></nav><a class="navtag" href="#fixtures">MATCH CENTRE ↗</a></div></header>
+
+<div id="telegramOverlay" class="telegram-overlay" role="dialog" aria-modal="true" aria-labelledby="telegramTitle">
+  <div class="telegram-popup">
+    <div class="tg-icon" aria-hidden="true">✈</div>
+    <h2 id="telegramTitle">Join 22 Yards Live on Telegram</h2>
+    <p>Get cricket updates and stay connected with the 22 Yards Live community.</p>
+    <a class="tg-join" href="https://t.me/+A5jtJVCw45E0MDc9" target="_blank" rel="noopener noreferrer">JOIN TELEGRAM ↗</a>
+    <button class="tg-dismiss" id="telegramDismiss" type="button">No thanks</button>
+  </div>
+</div>
+
 <main id="home" class="wrap">
 <section class="hero"><div><div class="eyebrow">The game never stops</div><h1>EVERY BALL.<br><span>EVERY STORY.</span></h1><p>Your cricket destination for cricket channels and upcoming match fixtures.</p><div class="actions"><a class="btn" href="#channels">Explore channels&nbsp; →</a><a class="btn secondary" href="#fixtures">View schedule</a></div></div><div class="hero-art"><div class="stadium"></div><strong>THE WORLD OF CRICKET, <em>ALL IN ONE PLACE.</em></strong></div></section>
 <section class="section" id="channels">
@@ -229,5 +250,10 @@ function stopCurrentStream(){
   channelVideo.pause();channelVideo.removeAttribute('src');channelVideo.load();
 }
 document.getElementById('closePlayer').addEventListener('click',()=>{stopCurrentStream();playerPanel.classList.remove('open');});
+</script>
+<script>
+const telegramOverlay=document.getElementById('telegramOverlay');
+document.getElementById('telegramDismiss').addEventListener('click',()=>telegramOverlay.remove());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&telegramOverlay)telegramOverlay.remove();});
 </script>
 </body></html>
