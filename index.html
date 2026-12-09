@@ -126,6 +126,8 @@
   const data=await response.json();
   const list=Array.isArray(data)?data:(Array.isArray(data.channels)?data.channels:(Array.isArray(data.data)?data.data:[]));
   channels=list.filter(x=>x&&typeof x.name==='string').map(x=>({name:x.name,type:x.type||'',iframeSrc:x.iframeSrc||''}));
+  // Keep Ten Sports channels at the top of the directory.
+  channels.sort((a,b)=>Number(/ten sports|sony sports ten/i.test(b.name))-Number(/ten sports|sony sports ten/i.test(a.name)));
   if(!channels.length)throw new Error('No channel records found in the JSON feed.');
   render();
  }catch(error){
