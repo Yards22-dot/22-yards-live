@@ -57,14 +57,14 @@ function findChannelRecords(root){
 }
 function renderChannels(){
   const q=(channelSearch.value||'').toLowerCase().trim();
-  const rows=channelItems.filter(x=>(x.name+' '+x.category).toLowerCase().includes(q));
+  const rows=channelItems.filter(x=>(x.name+' '+x.id+' '+x.type).toLowerCase().includes(q));
   channelList.replaceChildren();
   if(!rows.length){channelState.textContent=channelItems.length?'No channels match your search.':'No channel records were found in this feed.';return;}
   channelState.textContent=rows.length+' channel'+(rows.length===1?'':'s')+' listed';
   rows.forEach(item=>{
     const card=document.createElement('article');card.className='channel-item';
     const name=document.createElement('b');name.textContent=item.name;
-    const meta=document.createElement('small');meta.textContent=item.category;
+    const meta=document.createElement('small');meta.textContent=(item.type||'channel')+(item.id?' · '+item.id:'');
     card.append(name,meta);channelList.append(card);
   });
 }
