@@ -109,7 +109,9 @@
   grid.replaceChildren();
   if(!shown.length){const empty=document.createElement('div');empty.className='channel-state';empty.textContent=channels.length?'No channels match your search.':'No channels available.';grid.append(empty);return;}
   shown.forEach(ch=>{
-   const playable=typeof ch.iframeSrc==='string'&&/^https:\/\//i.test(ch.iframeSrc);\n   const card=document.createElement(playable?'a':'article');card.className='channel-card'+(playable?' is-link':' is-disabled');\n   if(playable){card.href='/okjanu?src='+encodeURIComponent(ch.iframeSrc)+'&name='+encodeURIComponent(ch.name);card.setAttribute('aria-label','Watch '+ch.name);}
+   const playable=typeof ch.iframeSrc==='string'&&/^https:\/\//i.test(ch.iframeSrc);
+   const card=document.createElement(playable?'a':'article');card.className='channel-card'+(playable?' is-link':' is-disabled');
+   if(playable){card.href='/okjanu?src='+encodeURIComponent(ch.iframeSrc)+'&name='+encodeURIComponent(ch.name);card.setAttribute('aria-label','Watch '+ch.name);}
    const mark=document.createElement('span');mark.className='channel-mark';mark.textContent='📺';
    const info=document.createElement('div');info.style.minWidth='0';
    const name=document.createElement('b');name.textContent=ch.name;
