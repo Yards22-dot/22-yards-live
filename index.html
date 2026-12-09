@@ -27,6 +27,18 @@
 .channel-item .open-hint{display:block;color:#ff737a;font-size:11px;margin-top:8px;font-weight:750}
 @media(max-width:540px){.player-form .btn{width:100%}}
 
+
+.fixture-schedule{display:grid;gap:12px;margin-top:14px}
+.fixture-day{overflow:hidden;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#102238,#0b1928)}
+.fixture-day-head{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;background:#142a40;border-bottom:1px solid var(--line)}
+.fixture-day-head strong{font-size:13px}.fixture-day-head small{color:var(--muted);font-size:11px}
+.fixture-row{display:grid;grid-template-columns:82px 1fr auto;align-items:center;gap:13px;padding:13px 15px;border-bottom:1px solid #20354b}
+.fixture-row:last-child{border-bottom:0}
+.fixture-time{font-size:12px;font-weight:850;color:var(--gold);white-space:nowrap}
+.fixture-match b{display:block;font-size:14px}.fixture-match small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.fixture-format{font-size:10px;font-weight:850;letter-spacing:.5px;color:#d4e0ed;border:1px solid #344d66;padding:5px 8px;border-radius:7px;white-space:nowrap}
+.fixture-empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+@media(max-width:540px){.fixture-row{grid-template-columns:66px 1fr;gap:9px;padding:12px}.fixture-format{grid-column:2;justify-self:start}.fixture-time{font-size:11px}}
 </style>
 </head>
 <body>
@@ -53,13 +65,94 @@
   </section>
 </section>
 
-<section class="section" id="fixtures"><div class="sectionhead"><div><div class="eyebrow">Don't miss a moment</div><h2>Upcoming fixtures</h2><div class="sub">International cricket, leagues and tournaments.</div></div><span class="navtag">SCHEDULE</span></div><div class="tabs" role="group" aria-label="Fixture filters"><button class="tab selected" data-filter="all">All matches</button><button class="tab" data-filter="international">International</button><button class="tab" data-filter="league">Leagues</button></div><div class="empty" style="margin-top:13px"><b>Fixtures are ready to be connected</b>Upcoming matches will populate here when a schedule feed is configured. We won't display invented dates or teams.</div></section>
+<section class="section" id="fixtures">
+  <div class="sectionhead"><div><div class="eyebrow">Don't miss a moment</div><h2>Upcoming fixtures</h2><div class="sub">9–16 December 2026 · All start times in IST</div></div><span class="navtag">NEXT 8 DAYS</span></div>
+  <div class="tabs fixture-filters" role="group" aria-label="Fixture filters">
+    <button class="tab selected" data-fixture-filter="all">All matches</button>
+    <button class="tab" data-fixture-filter="international">International</button>
+    <button class="tab" data-fixture-filter="league">Leagues</button>
+  </div>
+  <div id="fixtureSchedule" class="fixture-schedule" aria-live="polite"></div>
+  <p class="notice">Schedule information is compiled from published fixtures and may change. Check the match organiser for final timings and venue updates.</p>
+</section>
 <section class="section"><div class="sectionhead"><div><div class="eyebrow">More than a scoreboard</div><h2>Inside 22 Yards</h2></div></div><div class="featuregrid"><article class="feature"><div class="ico">📊</div><b>Scorecards</b><p>Batting, bowling and innings breakdowns.</p></article><article class="feature"><div class="ico">🗓️</div><b>Fixtures</b><p>Upcoming matches and tournament schedules.</p></article><article class="feature"><div class="ico">📰</div><b>Cricket news</b><p>Latest stories, updates and match reports.</p></article><article class="feature"><div class="ico">🏆</div><b>Points tables</b><p>Standings, results and tournament progress.</p></article></div></section>
 <section class="section" id="news"><div class="sectionhead"><div><div class="eyebrow">From around the game</div><h2>Latest cricket stories</h2><div class="sub">A home for headlines, analysis and updates.</div></div></div><div class="newsbox"><article class="news"><span>NEWSROOM</span><h3>Cricket updates, all in one place</h3><p>Connect a trusted news source to publish current headlines and match reports.</p></article><article class="news"><span>FEATURES</span><h3>Numbers behind the game</h3><p>Player records, team stats and tournament insights coming soon.</p></article></div></section>
 <p class="notice">Streaming note: video coverage will be available for streams you own or are authorized to distribute. Live scores, schedules and news require reliable data sources.</p>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> 22 Yards Live. Made for cricket fans.</span><span>Cricket. Every ball. Every story.</span></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js">
+const fixtureData=[
+{date:'2026-12-09',time:'7:50 AM',match:'Australia vs New Zealand',detail:'1st Test · Day 1 · Perth Stadium, Perth',format:'TEST',category:'international'},
+{date:'2026-12-09',time:'9:45 AM',match:'Canada vs Italy',detail:'ICC Cricket World Cup Qualifier Play-off · Kirtipur',format:'ODI',category:'international'},
+{date:'2026-12-09',time:'9:45 AM',match:'Jersey vs Uganda',detail:'ICC Cricket World Cup Qualifier Play-off · Mulpani, Kathmandu',format:'ODI',category:'international'},
+{date:'2026-12-09',time:'8:00 AM',match:'South Africa Women vs India Women',detail:'One-off Test · St George’s Park, Gqeberha · 9–12 Dec',format:'WOMEN’S TEST',category:'international'},
+{date:'2026-12-10',time:'8:30 AM',match:'New Zealand Women vs Bangladesh Women',detail:'T20I · Saxton Oval, Nelson',format:'T20I',category:'international'},
+{date:'2026-12-10',time:'9:45 AM',match:'Nepal vs United Arab Emirates',detail:'ICC Cricket World Cup Qualifier Play-off · Kirtipur',format:'ODI',category:'international'},
+{date:'2026-12-10',time:'9:45 AM',match:'Kuwait vs Namibia',detail:'ICC Cricket World Cup Qualifier Play-off · Mulpani, Kathmandu',format:'ODI',category:'international'},
+{date:'2026-12-10',time:'10:30 PM',match:'South Africa vs Bangladesh',detail:'1st T20I · Diamond Oval, Kimberley',format:'T20I',category:'international'},
+{date:'2026-12-10',time:'9:00 PM',match:'Dubai Capitals vs Gulf Giants',detail:'ILT20 · Dubai International Cricket Stadium',format:'ILT20',category:'league'},
+{date:'2026-12-11',time:'5:00 AM',match:'West Indies Women vs Pakistan Women',detail:'Women’s T20I · Windsor Park, Dominica',format:'WOMEN’S T20I',category:'international'},
+{date:'2026-12-11',time:'9:00 PM',match:'Sharjah Warriorz vs MI Emirates',detail:'ILT20 · Sharjah Cricket Stadium',format:'ILT20',category:'league'},
+{date:'2026-12-12',time:'9:45 AM',match:'Nepal vs Jersey',detail:'ICC Cricket World Cup Qualifier Play-off · Kirtipur',format:'ODI',category:'international'},
+{date:'2026-12-12',time:'9:45 AM',match:'Canada vs Namibia',detail:'ICC Cricket World Cup Qualifier Play-off · Mulpani, Kathmandu',format:'ODI',category:'international'},
+{date:'2026-12-12',time:'2:40 PM',match:'Melbourne Renegades vs Perth Scorchers',detail:'Big Bash League · MA Chidambaram Stadium, Chennai',format:'BBL',category:'league'},
+{date:'2026-12-12',time:'7:00 PM',match:'South Africa vs Bangladesh',detail:'2nd T20I · Willowmoore Park, Benoni',format:'T20I',category:'international'},
+{date:'2026-12-12',time:'9:00 PM',match:'Abu Dhabi Knight Riders vs Desert Vipers',detail:'ILT20 · Dubai International Cricket Stadium',format:'ILT20',category:'league'},
+{date:'2026-12-13',time:'8:30 AM',match:'India vs Sri Lanka',detail:'1st ODI · ACA-VDCA Cricket Stadium, Visakhapatnam',format:'ODI',category:'international'},
+{date:'2026-12-13',time:'9:45 AM',match:'Kuwait vs Uganda',detail:'ICC Cricket World Cup Qualifier Play-off · Kirtipur',format:'ODI',category:'international'},
+{date:'2026-12-13',time:'9:45 AM',match:'Italy vs United Arab Emirates',detail:'ICC Cricket World Cup Qualifier Play-off · Mulpani, Kathmandu',format:'ODI',category:'international'},
+{date:'2026-12-13',time:'7:00 PM',match:'South Africa vs Bangladesh',detail:'3rd T20I · SuperSport Park, Centurion',format:'T20I',category:'international'},
+{date:'2026-12-13',time:'4:30 PM',match:'Dubai Capitals vs MI Emirates',detail:'ILT20 · Zayed Cricket Stadium, Abu Dhabi',format:'ILT20',category:'league'},
+{date:'2026-12-13',time:'9:00 PM',match:'Desert Vipers vs Gulf Giants',detail:'ILT20 · Dubai International Cricket Stadium',format:'ILT20',category:'league'},
+{date:'2026-12-14',time:'9:45 AM',match:'Nepal vs Canada',detail:'ICC Cricket World Cup Qualifier Play-off · Kirtipur',format:'ODI',category:'international'},
+{date:'2026-12-14',time:'9:45 AM',match:'Jersey vs Namibia',detail:'ICC Cricket World Cup Qualifier Play-off · Mulpani, Kathmandu',format:'ODI',category:'international'},
+{date:'2026-12-14',time:'8:30 AM',match:'India A Women vs England A Women',detail:'3rd One-Day Match · Wankhede Stadium, Mumbai',format:'WOMEN’S ODI',category:'international'},
+{date:'2026-12-14',time:'9:00 PM',match:'Abu Dhabi Knight Riders vs Dubai Capitals',detail:'ILT20 · Zayed Cricket Stadium, Abu Dhabi',format:'ILT20',category:'league'},
+{date:'2026-12-15',time:'8:30 AM',match:'New Zealand Women vs Bangladesh Women',detail:'3rd T20I · Basin Reserve, Wellington',format:'WOMEN’S T20I',category:'international'},
+{date:'2026-12-15',time:'9:30 AM',match:'Sri Lanka Women vs Australia Women',detail:'1st ODI · Rangiri Dambulla International Stadium',format:'WOMEN’S ODI',category:'international'},
+{date:'2026-12-15',time:'1:45 PM',match:'Brisbane Heat vs Sydney Sixers',detail:'Big Bash League · The Gabba, Brisbane',format:'BBL',category:'league'},
+{date:'2026-12-15',time:'11:30 PM',match:'West Indies Women vs Pakistan Women',detail:'1st ODI · Pakistan Women tour of West Indies',format:'WOMEN’S ODI',category:'international'},
+{date:'2026-12-16',time:'8:00 AM',match:'South Africa Women vs India Women',detail:'1st ODI · Boland Park, Paarl',format:'WOMEN’S ODI',category:'international'},
+{date:'2026-12-16',time:'8:30 AM',match:'India vs Sri Lanka',detail:'2nd ODI · M. Chinnaswamy Stadium, Bengaluru',format:'ODI',category:'international'},
+{date:'2026-12-16',time:'1:45 PM',match:'Sydney Thunder vs Adelaide Strikers',detail:'Big Bash League · Manuka Oval, Canberra',format:'BBL',category:'league'}
+];
+const fixtureRoot=document.getElementById('fixtureSchedule');
+const fixtureButtons=document.querySelectorAll('[data-fixture-filter]');
+let activeFixtureFilter='all';
+function renderFixtureSchedule(){
+ const rows=fixtureData.filter(x=>activeFixtureFilter==='all'||x.category===activeFixtureFilter);
+ fixtureRoot.replaceChildren();
+ const grouped={};
+ rows.forEach(x=>(grouped[x.date]??=[]).push(x));
+ const dates=Object.keys(grouped).sort();
+ if(!dates.length){fixtureRoot.textContent='No fixtures in this category for this period.';return;}
+ dates.forEach(date=>{
+  const d=new Date(date+'T12:00:00+05:30');
+  const section=document.createElement('section');section.className='fixture-day';
+  const head=document.createElement('div');head.className='fixture-day-head';
+  const title=document.createElement('strong');title.textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'});
+  const count=document.createElement('small');count.textContent=grouped[date].length+' fixture'+(grouped[date].length===1?'':'s');
+  head.append(title,count);section.append(head);
+  grouped[date].forEach(x=>{
+   const row=document.createElement('article');row.className='fixture-row';
+   const time=document.createElement('div');time.className='fixture-time';time.textContent=x.time+' IST';
+   const info=document.createElement('div');info.className='fixture-match';
+   const match=document.createElement('b');match.textContent=x.match;
+   const detail=document.createElement('small');detail.textContent=x.detail;
+   info.append(match,detail);
+   const tag=document.createElement('span');tag.className='fixture-format';tag.textContent=x.format;
+   row.append(time,info,tag);section.append(row);
+  });
+  fixtureRoot.append(section);
+ });
+}
+fixtureButtons.forEach(button=>button.addEventListener('click',()=>{
+ fixtureButtons.forEach(x=>x.classList.remove('selected'));button.classList.add('selected');
+ activeFixtureFilter=button.dataset.fixtureFilter;renderFixtureSchedule();
+}));
+renderFixtureSchedule();
+
+</script>
 <script src="https://cdn.jsdelivr.net/npm/dashjs@4.7.4/dist/dash.all.min.js"></script>
 <script>document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}));
 const channelFeedUrl='https://footxcrate.pages.dev/id.json';
