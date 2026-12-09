@@ -17,6 +17,16 @@
 .channel-state{color:var(--muted);font-size:12px;margin:12px 0}
 @media(max-width:800px){.channel-list{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.channel-list{grid-template-columns:1fr}}
+
+.player-panel{display:none;margin-top:16px;padding:16px;background:#0b1928;border:1px solid #30475f;border-radius:13px}
+.player-panel.open{display:block}.player-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.player-head h3{margin:0;font-size:17px}.player-form{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.player-url{flex:1;min-width:220px;background:#07111f;border:1px solid var(--line);border-radius:8px;padding:11px;color:var(--text);font:inherit}
+.player-video{display:block;width:100%;max-height:480px;background:#000;border-radius:10px;aspect-ratio:16/9}
+.channel-item{cursor:pointer;transition:border-color .15s,transform .15s}.channel-item:hover,.channel-item:focus{border-color:var(--red);transform:translateY(-2px);outline:none}
+.channel-item .open-hint{display:block;color:#ff737a;font-size:11px;margin-top:8px;font-weight:750}
+@media(max-width:540px){.player-form .btn{width:100%}}
+
 </style>
 </head>
 <body>
@@ -31,6 +41,16 @@
   <div class="channel-tools"><input id="channelSearch" class="channel-search" type="search" placeholder="Search channels..." aria-label="Search channels"></div>
   <div id="channelState" class="channel-state" role="status">Loading channel directory…</div>
   <div id="channelList" class="channel-list"></div>
+  <section id="channelPlayer" class="player-panel" aria-label="Channel video player">
+    <div class="player-head"><div><div class="eyebrow">Authorised playback</div><h3 id="selectedChannelName">Select a channel</h3></div><button id="closePlayer" class="tab" type="button">Close ✕</button></div>
+    <p class="sub">Enter an HLS (.m3u8) or DASH (.mpd) stream URL that you own or are licensed to distribute.</p>
+    <form id="playerForm" class="player-form">
+      <input id="streamUrl" class="player-url" type="url" placeholder="https://your-authorised-stream.example/manifest.m3u8" aria-label="Authorised stream URL" required>
+      <button class="btn" type="submit">Play stream →</button>
+    </form>
+    <video id="channelVideo" class="player-video" controls playsinline preload="metadata"></video>
+    <div id="playerStatus" class="channel-state" role="status">No stream loaded. Choose a channel and enter your authorised stream URL.</div>
+  </section>
 </section>
 
 <section class="section" id="fixtures"><div class="sectionhead"><div><div class="eyebrow">Don't miss a moment</div><h2>Upcoming fixtures</h2><div class="sub">International cricket, leagues and tournaments.</div></div><span class="navtag">SCHEDULE</span></div><div class="tabs" role="group" aria-label="Fixture filters"><button class="tab selected" data-filter="all">All matches</button><button class="tab" data-filter="international">International</button><button class="tab" data-filter="league">Leagues</button></div><div class="empty" style="margin-top:13px"><b>Fixtures are ready to be connected</b>Upcoming matches will populate here when a schedule feed is configured. We won't display invented dates or teams.</div></section>
@@ -39,6 +59,8 @@
 <p class="notice">Streaming note: video coverage will be available for streams you own or are authorized to distribute. Live scores, schedules and news require reliable data sources.</p>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> 22 Yards Live. Made for cricket fans.</span><span>Cricket. Every ball. Every story.</span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dashjs@4.7.4/dist/dash.all.min.js"></script>
 <script>document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}));
 const channelFeedUrl='https://footxcrate.pages.dev/id.json';
 const channelList=document.getElementById('channelList');
@@ -65,7 +87,11 @@ function renderChannels(){
     const card=document.createElement('article');card.className='channel-item';
     const name=document.createElement('b');name.textContent=item.name;
     const meta=document.createElement('small');meta.textContent=(item.type||'channel')+(item.id?' · '+item.id:'');
-    card.append(name,meta);channelList.append(card);
+    const hint=document.createElement('span');hint.className='open-hint';hint.textContent='OPEN PLAYER →';
+    card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Open player for '+item.name);
+    const open=()=>openChannelPlayer(item.name);
+    card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+    card.append(name,meta,hint);channelList.append(card);
   });
 }
 channelSearch.addEventListener('input',renderChannels);
@@ -73,5 +99,49 @@ fetch(channelFeedUrl,{cache:'no-store'})
   .then(r=>{if(!r.ok)throw new Error('Feed returned HTTP '+r.status);return r.json();})
   .then(data=>{channelItems=findChannelRecords(data);renderChannels();if(!channelItems.length)channelState.textContent='The feed loaded, but its channel fields were not recognised.';})
   .catch(err=>{channelState.textContent='Could not load the channel feed. It may block browser access (CORS) or be temporarily unavailable. '+err.message;});
+
+const playerPanel=document.getElementById('channelPlayer');
+const selectedChannelName=document.getElementById('selectedChannelName');
+const streamUrlInput=document.getElementById('streamUrl');
+const channelVideo=document.getElementById('channelVideo');
+const playerStatus=document.getElementById('playerStatus');
+let hlsInstance=null,dashInstance=null;
+function openChannelPlayer(name){
+  selectedChannelName.textContent=name;
+  playerPanel.classList.add('open');
+  playerStatus.textContent='Enter an authorised HLS (.m3u8) or DASH (.mpd) URL to play this channel.';
+  playerPanel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function stopCurrentStream(){
+  if(hlsInstance){hlsInstance.destroy();hlsInstance=null;}
+  if(dashInstance){dashInstance.reset();dashInstance=null;}
+  channelVideo.pause();channelVideo.removeAttribute('src');channelVideo.load();
+}
+document.getElementById('closePlayer').addEventListener('click',()=>{stopCurrentStream();playerPanel.classList.remove('open');});
+document.getElementById('playerForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const url=streamUrlInput.value.trim();
+  if(!url)return;
+  if(!/^https:\/\//i.test(url)){playerStatus.textContent='Please enter a secure HTTPS stream URL.';return;}
+  stopCurrentStream();
+  const clean=url.split('?')[0].toLowerCase();
+  try{
+    if(clean.endsWith('.m3u8')){
+      if(channelVideo.canPlayType('application/vnd.apple.mpegurl')){
+        channelVideo.src=url;
+      }else if(window.Hls&&Hls.isSupported()){
+        hlsInstance=new Hls();hlsInstance.loadSource(url);hlsInstance.attachMedia(channelVideo);
+        hlsInstance.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)playerStatus.textContent='Playback failed. Check the stream URL, CORS settings and stream permissions.';});
+      }else{throw new Error('HLS playback is not supported in this browser.');}
+    }else if(clean.endsWith('.mpd')){
+      if(!window.dashjs)throw new Error('DASH player library did not load. Refresh and try again.');
+      dashInstance=dashjs.MediaPlayer().create();dashInstance.initialize(channelVideo,url,true);
+      dashInstance.on(dashjs.MediaPlayer.events.ERROR,()=>{playerStatus.textContent='DASH playback failed. Check the URL, CORS settings and stream permissions.';});
+    }else{throw new Error('Use an HLS .m3u8 or DASH .mpd URL.');}
+    playerStatus.textContent='Stream loaded. Press play. Playback requires a valid, authorised stream and appropriate CORS access.';
+    channelVideo.play().catch(()=>{});
+  }catch(error){playerStatus.textContent=error.message;}
+});
+
 </script>
 </body></html>
