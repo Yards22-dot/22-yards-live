@@ -74,7 +74,7 @@
 </head>
 <body>
 <div class="topbar"><div class="wrap topinner"><span><i class="pulse"></i>YOUR CRICKET HOME</span><span>Fixtures • Channels • Cricket</span></div></div>
-<header><div class="wrap nav"><a class="brand" href="#"><span class="logo">🏏</span><span>22 YARDS LIVE<small>CRICKET. EVERY BALL.</small></span></a><nav class="links"><a class="active" href="#home">Home</a><a href="#fixtures">Fixtures</a></nav><a class="navtag" href="#fixtures">MATCH CENTRE ↗</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="#"><span class="logo">🏏</span><span>22 YARDS LIVE<small>CRICKET. EVERY BALL.</small></span></a><nav class="links"><a class="active" href="#home">Home</a><a href="#fixtures">Fixtures</a><a href="#stream-player">Watch</a></nav><a class="navtag" href="#fixtures">MATCH CENTRE ↗</a></div></header>
 
 <div id="telegramOverlay" class="telegram-overlay" role="dialog" aria-modal="true" aria-labelledby="telegramTitle">
   <div class="telegram-popup">
@@ -97,6 +97,15 @@
   </div>
   <div id="fixtureSchedule" class="fixture-schedule" aria-live="polite"></div>
   <p class="notice">Schedule information is compiled from published fixtures and may change. Check the match organiser for final timings and venue updates.</p>
+</section>
+
+
+<section class="section" id="stream-player">
+  <div class="sectionhead"><div><div class="eyebrow">Watch cricket</div><h2>Live player</h2><div class="sub">Authorized video stream</div></div><span class="navtag">PLAYER</span></div>
+  <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#000">
+    <iframe src="https://cxc45.pages.dev/jtv1?id=892" title="Authorized cricket stream player" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+  </div>
+  <p class="notice">Playback depends on the stream provider and browser compatibility.</p>
 </section>
 
 <section class="section" id="channels">
