@@ -13,8 +13,11 @@
 <header class="top"><div class="brand">🏏 <span>22 YARDS LIVE</span></div><a href="/">← Back to homepage</a></header>
 <main class="wrap">
 <div class="heading"><h1>Live Stream</h1><span class="tag">LIVE PLAYER</span></div>
-<div class="player"><iframe src="https://cxc45.pages.dev/jtv1?id=892" title="Live stream player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="player"><iframe id="streamFrame" src="https://cxc45.pages.dev/jtv1?id=892" title="Live stream player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <p>Playback is provided by the embedded source and depends on its availability and embedding permissions.</p>
 </main>
+<script>
+(()=>{const params=new URLSearchParams(location.search);const src=params.get("src");const name=params.get("name");const frame=document.getElementById("streamFrame");if(src){try{const url=new URL(src);if(url.protocol==="https:")frame.src=url.href;}catch(e){}}if(name)document.querySelector(".heading h1").textContent=name;})();
+</script>
 </body>
 </html>
