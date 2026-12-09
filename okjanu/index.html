@@ -4,17 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f">
-<title>Star Sports Khel | 22 Yards Live</title>
+<title>Live Stream | 22 Yards Live</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#07111f;color:#f3f7fb;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}.top{padding:15px 20px;background:#0d1b2b;border-bottom:1px solid #20354b;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:.2px}.brand span{color:#ff454f}a{color:#c7d6e5;text-decoration:none;font-size:13px}.wrap{width:min(1100px,calc(100% - 24px));margin:24px auto}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.heading h1{font-size:clamp(20px,4vw,28px);margin:0}.tag{font-size:11px;font-weight:800;letter-spacing:1px;color:#ffc45b;border:1px solid #59492d;border-radius:7px;padding:7px 10px}.player{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid #20354b;border-radius:12px;overflow:hidden}.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}p{color:#91a4b8;font-size:12px;margin-top:12px}
+*{box-sizing:border-box}body{margin:0;background:#07111f;color:#f3f7fb;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}.top{padding:15px 20px;background:#0d1b2b;border-bottom:1px solid #20354b;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:.2px}.brand span{color:#ff454f}a{color:#c7d6e5;text-decoration:none;font-size:13px}.wrap{width:min(1100px,calc(100% - 24px));margin:24px auto}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.heading h1{font-size:clamp(20px,4vw,28px);margin:0}.tag{font-size:11px;font-weight:800;letter-spacing:1px;color:#ffc45b;border:1px solid #59492d;border-radius:7px;padding:7px 10px}.player{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid #20354b;border-radius:12px;overflow:hidden}.player video{width:100%;height:100%;display:block;background:#000}p{color:#91a4b8;font-size:12px;margin-top:12px}#status{color:#ffc45b;font-size:13px;margin-top:10px}
 </style>
+<script src="https://cdn.dashjs.org/latest/dash.all.min.js"></script>
 </head>
 <body>
 <header class="top"><div class="brand">🏏 <span>22 YARDS LIVE</span></div><a href="/">← Back to homepage</a></header>
 <main class="wrap">
-<div class="heading"><h1>Star Sports Khel</h1><span class="tag">LIVE PLAYER</span></div>
-<div class="player"><iframe src="https://fulltosslive.pages.dev/?id=1998&m=star-sports-khel&server=ch-ss-khel" title="Star Sports Khel player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<p>Playback depends on provider availability, browser compatibility, and authorization to access and distribute the stream.</p>
+<div class="heading"><h1>Live Stream</h1><span class="tag">DASH PLAYER</span></div>
+<div class="player"><video id="video" controls autoplay playsinline></video></div>
+<div id="status" role="status">Loading stream…</div>
+<p>Playback depends on stream availability, browser compatibility, and authorization to access and distribute the stream.</p>
 </main>
+<script>
+(function(){
+  const video=document.getElementById('video');
+  const status=document.getElementById('status');
+  const mpd='https://dash-ott.bia-cf.live.pv-cdn.net/iad-nitro/live/clients/dash/enc/s0kmfos3wa/out/v1/e83c6c81268443c4918f1b6a45df31d1/cenc.mpd';
+  const keyId='62cb6a1bc971fe6c6e43131b02419d74';
+  const key='af197f9c7615276d0f69e3feda103657';
+  if(!window.dashjs){status.textContent='Player library could not load. Check your connection and refresh.';return;}
+  const player=dashjs.MediaPlayer().create();
+  player.setProtectionData({
+    'org.w3.clearkey': {
+      clearkeys: {
+        [keyId]: key
+      }
+    }
+  });
+  player.on(dashjs.MediaPlayer.events.STREAM_INITIALIZED,function(){status.textContent='Stream loaded. Press play if playback does not start automatically.';});
+  player.on(dashjs.MediaPlayer.events.ERROR,function(e){status.textContent='Playback error. The stream may be unavailable or blocked by the provider.';console.error(e);});
+  player.initialize(video,mpd,true);
+})();
+</script>
 </body>
 </html>
