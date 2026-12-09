@@ -46,8 +46,7 @@
 .score-source{display:inline-flex;justify-content:center}.score-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:13px;color:var(--muted);font-size:12px}.score-links a:hover,.news-link:hover b{color:var(--gold)}
 .news-link{display:block;transition:transform .15s,border-color .15s}.news-link:hover{transform:translateY(-2px);border-color:#52708e}.news-link b{font-size:12px;color:#ff737a}
 
-.json-feed-frame{width:100%;height:480px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#111}.json-feed-note{margin:8px 0 0;color:var(--muted);font-size:11px}
-@media(max-width:540px){.json-feed-frame{height:380px}}
+.json-feed-note{margin:8px 0 0;color:var(--muted);font-size:11px}
 </style>
 </head>
 <body>
@@ -75,8 +74,9 @@
 
 <section class="section" id="json-feed">
   <div class="sectionhead"><div><div class="eyebrow">External data feed</div><h2>Channel JSON feed</h2><div class="sub">The source data is displayed below in an embedded frame.</div></div><a class="navtag" href="https://footxcrate.pages.dev/id.json" target="_blank" rel="noopener">OPEN RAW JSON ↗</a></div>
-  <iframe class="json-feed-frame" src="https://footxcrate.pages.dev/id.json" title="22 Yards Live channel JSON feed" loading="lazy" referrerpolicy="no-referrer"></iframe>
-  <p class="json-feed-note">This frame displays the raw JSON response; it is not a video player.</p>
+  <div id="styledFeedState" class="channel-state">Loading channel information…</div>
+  <div id="styledFeedList" class="channel-list"></div>
+  <p class="json-feed-note">Channel names and IDs are loaded from the external JSON feed.</p>
 </section>
 
 <section class="section" id="fixtures">
@@ -184,6 +184,20 @@ function findChannelRecords(root){
       type: typeof item.type==='string' ? item.type : 'channel'
     }));
 }
+function renderStyledFeed(){
+  const root=document.getElementById('styledFeedList');
+  const state=document.getElementById('styledFeedState');
+  if(!root||!state)return;
+  root.replaceChildren();
+  if(!channelItems.length){state.textContent='No channel information available.';return;}
+  state.textContent=channelItems.length+' channels available in the feed';
+  channelItems.forEach(item=>{
+    const card=document.createElement('article');card.className='channel-item';
+    const name=document.createElement('b');name.textContent=item.name;
+    const meta=document.createElement('small');meta.textContent=(item.type||'channel')+(item.id?' · '+item.id:'');
+    card.append(name,meta);root.append(card);
+  });
+}
 function renderChannels(){
   const q=(channelSearch.value||'').toLowerCase().trim();
   const rows=channelItems.filter(x=>(x.name+' '+x.id+' '+x.type).toLowerCase().includes(q));
@@ -204,8 +218,8 @@ function renderChannels(){
 channelSearch.addEventListener('input',renderChannels);
 fetch(channelFeedUrl,{cache:'no-store'})
   .then(r=>{if(!r.ok)throw new Error('Feed returned HTTP '+r.status);return r.json();})
-  .then(data=>{channelItems=findChannelRecords(data);renderChannels();if(!channelItems.length)channelState.textContent='The feed loaded, but its channel fields were not recognised.';})
-  .catch(err=>{channelState.textContent='Could not load the channel feed. It may block browser access (CORS) or be temporarily unavailable. '+err.message;});
+  .then(data=>{channelItems=findChannelRecords(data);renderChannels();renderStyledFeed();if(!channelItems.length)channelState.textContent='The feed loaded, but its channel fields were not recognised.';})
+  .catch(err=>{channelState.textContent='Could not load the channel feed. It may block browser access (CORS) or be temporarily unavailable. '+err.message;const styledState=document.getElementById('styledFeedState');if(styledState)styledState.textContent='Could not load channel information from the feed.';});
 
 const playerPanel=document.getElementById('channelPlayer');
 const selectedChannelName=document.getElementById('selectedChannelName');
