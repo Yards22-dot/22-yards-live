@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/okjanu",
+      "destination": "https://cxc45.pages.dev/okjanu"
+    }
+  ]
+}
