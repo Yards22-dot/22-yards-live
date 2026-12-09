@@ -46,29 +46,14 @@ const channelState=document.getElementById('channelState');
 const channelSearch=document.getElementById('channelSearch');
 let channelItems=[];
 function findChannelRecords(root){
-  const found=[]; const seen=new Set();
-  const nameKeys=['name','channel_name','channelName','title','channel','tvg-name','tvg_name'];
-  function walk(value,group=''){
-    if(!value||typeof value!=='object'||seen.has(value))return;
-    seen.add(value);
-    if(Array.isArray(value)){value.forEach(v=>walk(v,group));return;}
-    const key=Object.keys(value);
-    const nameKey=nameKeys.find(k=>typeof value[k]==='string'&&value[k].trim());
-    if(nameKey){
-      const name=value[nameKey].trim();
-      const category=String(value.category||value.group||value.group_title||value.groupTitle||group||'TV').trim();
-      found.push({name,category});
-    }
-    for(const k of key){
-      const v=value[k];
-      if(v&&typeof v==='object'){
-        const nextGroup=(/category|group|genre/i.test(k)&&typeof v!=='string')?k:group;
-        walk(v,nextGroup);
-      }
-    }
-  }
-  walk(root);
-  return found.filter((v,i,a)=>a.findIndex(x=>x.name.toLowerCase()===v.name.toLowerCase())===i);
+  if(!Array.isArray(root)) return [];
+  return root
+    .filter(item=>item && typeof item==='object' && typeof item.name==='string' && item.name.trim())
+    .map(item=>({
+      id: typeof item.id==='string' ? item.id : '',
+      name: item.name.trim(),
+      type: typeof item.type==='string' ? item.type : 'channel'
+    }));
 }
 function renderChannels(){
   const q=(channelSearch.value||'').toLowerCase().trim();
