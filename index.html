@@ -47,23 +47,7 @@ body.sa-ban-only .topbar,body.sa-ban-only header,body.sa-ban-only footer{display
 <header><div class="wrap nav"><a class="brand" href="#"><span class="logo">🏏</span><span>22 YARDS LIVE<small>CRICKET. EVERY BALL.</small></span></a><nav class="links"><a class="active" href="#home">Home</a></nav><a class="navtag" href="#channels">CHANNELS ↗</a></div></header>
 <div id="telegramOverlay" class="telegram-overlay" role="dialog" aria-modal="true" aria-labelledby="telegramTitle"><div class="telegram-popup"><div class="tg-icon" aria-hidden="true">✈</div><h2 id="telegramTitle">Join 22 Yards Live on Telegram</h2><p>Get cricket updates and stay connected with the 22 Yards Live community.</p><a class="tg-join" href="https://t.me/+A5jtJVCw45E0MDc9" target="_blank" rel="noopener noreferrer">JOIN TELEGRAM ↗</a><button class="tg-dismiss" id="telegramDismiss" type="button">No thanks</button></div></div>
 <main id="home" class="wrap">
-<section class="section" id="ilt20-current">
-<div class="sectionhead"><div><div class="eyebrow">Today's featured match · ILT20 Season 5</div><h2>Dubai Capitals vs Gulf Giants</h2><div class="sub">Match 25 · 10 December 2026 · 8:00 PM IST</div></div><span class="navtag">ILT20 LIVE</span></div>
-<div class="top-featured-grid"><div class="featured-ilt20">
-<article class="match-card">
-<div class="match-top"><span class="match-number">MATCH 25 · ILT20</span><span class="match-status">TODAY · 8:00 PM IST</span></div>
-<div class="match-teams">
-<div class="match-team"><img class="match-logo" src="https://www.ilt20.ae/assets/team/logos/DC.png" alt="Dubai Capitals logo"><b>Dubai Capitals</b></div>
-<span class="match-vs">VS</span>
-<div class="match-team"><img class="match-logo" src="https://www.ilt20.ae/assets/team/logos/GG.png" alt="Gulf Giants logo"><b>Gulf Giants</b></div>
-</div>
-<div class="match-details"><span class="match-date">10 Dec · 8:00 PM IST</span><span>📍 Dubai International Stadium</span></div>
-</article>
-<div class="ilt20-player-label"><b>▶ UNITE8 SPORTS · LIVE PLAYER</b><span>Player supplied for 22 Yards Live</span></div>
-<div class="ilt20-player"><iframe src="https://sportlink-json.pages.dev/u1" title="Unite8 ILT20 live player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<p class="notice">Stream availability depends on the supplied source and its authorization for your region.</p>
-</div></div>
-</section>
+
 
 <section class="section" id="aus-nz-featured"><div class="sectionhead"><div><div class="eyebrow">Featured Test Series</div><h2>Australia vs New Zealand</h2><div class="sub">Match cards and broadcaster players</div></div><span class="navtag">AUS vs NZ</span></div><div id="ausNzGrid" class="match-grid" aria-live="polite"></div></section>
 
@@ -122,6 +106,6 @@ if(internationalGrid){internationalFixtures.forEach(match=>{const isSaBan=/South
 
 (async()=>{const frame=document.getElementById('eurosportFrame');const saBanFrame=document.getElementById('saBanEurosportFrame');try{const r=await fetch('https://footxcrate.pages.dev/id.json',{cache:'no-store'});if(!r.ok)throw new Error('feed unavailable');const d=await r.json(),a=Array.isArray(d)?d:(Array.isArray(d.channels)?d.channels:(Array.isArray(d.data)?d.data:[]));const matches=a.filter(x=>x&&typeof x.name==='string'&&/eurosport/i.test(x.name)&&typeof x.iframeSrc==='string'&&/^https:\/\//i.test(x.iframeSrc));const ch=matches.find(x=>/HD/i.test(x.name))||matches[0];if(ch){if(frame)frame.src=ch.iframeSrc;if(saBanFrame)saBanFrame.src=ch.iframeSrc;}else{if(frame)frame.outerHTML='<div class="channel-state" style="position:absolute;inset:0;display:grid;place-items:center">Eurosport HD feed is not available right now.</div>';if(saBanFrame)saBanFrame.outerHTML='<div class="channel-state" style="position:absolute;inset:0;display:grid;place-items:center">Eurosport HD feed is not available right now.</div>';}}catch(e){if(frame)frame.outerHTML='<div class="channel-state" style="position:absolute;inset:0;display:grid;place-items:center">Could not load Eurosport HD feed.</div>';if(saBanFrame)saBanFrame.outerHTML='<div class="channel-state" style="position:absolute;inset:0;display:grid;place-items:center">Could not load Eurosport HD feed.</div>';}})();
 document.getElementById('year').textContent=new Date().getFullYear();const telegramOverlay=document.getElementById('telegramOverlay');document.getElementById('telegramDismiss').addEventListener('click',()=>telegramOverlay.remove());document.addEventListener('keydown',e=>{if(e.key==='Escape'&&telegramOverlay)telegramOverlay.remove();});
-const showSaBanOnly=()=>{const params=new URLSearchParams(window.location.search);if(params.get('match')!=='sa-ban')return;const card=document.querySelector('#topSaBanSlot .sa-ban-featured, .sa-ban-featured');if(!card)return;document.body.classList.add('sa-ban-only');document.getElementById('telegramOverlay')?.remove();document.querySelectorAll('body > *').forEach(el=>{if(el.id!=='home'&&el.tagName!=='SCRIPT'&&el.tagName!=='STYLE')el.remove();});const home=document.getElementById('home');if(home){home.querySelectorAll(':scope > section').forEach(section=>{if(section.id!=='ilt20-current')section.remove();});const section=home.querySelector('#ilt20-current');if(section){section.querySelector('.sectionhead')?.remove();section.querySelector('.featured-ilt20')?.remove();const grid=section.querySelector('.top-featured-grid');if(grid){grid.replaceChildren(card);grid.style.display='block';}card.style.display='block';card.style.width='100%';}}};showSaBanOnly();
+const showSaBanOnly=()=>{const params=new URLSearchParams(window.location.search);if(params.get('match')!=='sa-ban')return;const card=document.querySelector('.sa-ban-featured');if(!card)return;document.body.classList.add('sa-ban-only');document.getElementById('telegramOverlay')?.remove();document.querySelectorAll('body > *').forEach(el=>{if(el.id!=='home'&&el.tagName!=='SCRIPT'&&el.tagName!=='STYLE')el.remove();});const home=document.getElementById('home');if(home){home.querySelectorAll(':scope > section').forEach(section=>section.remove());home.replaceChildren(card);card.style.display='block';card.style.width='100%';}};showSaBanOnly();
 </script>
 </body></html>
