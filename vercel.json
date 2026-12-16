@@ -4,6 +4,11 @@
       "source": "/star2hindi",
       "destination": "https://22-yards-live.vercel.app/okjanu?src=https%3A%2F%2Fcxc45.pages.dev%2Fjtv1%3Fid%3D1984&name=Star%20Sports%202%20Hindi%20HD",
       "permanent": false
+    },
+    {
+      "source": "/ss2-telugu",
+      "destination": "https://22-yards-live.vercel.app/okjanu?src=https%3A%2F%2Fcxc45.pages.dev%2Fjtv1%3Fid%3D2852&name=Star%20Sports%202%20Telugu",
+      "permanent": false
     }
   ]
 }
