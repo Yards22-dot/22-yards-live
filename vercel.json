@@ -19,7 +19,7 @@
   "rewrites": [
     {
       "source": "/movie",
-      "destination": "/movie.html"
+      "destination": "/movie/index.html"
     }
   ]
 }
