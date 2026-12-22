@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/star1h",
+      "destination": "https://22-yards-live.vercel.app/okjanu?src=https%3A%2F%2Fcxc45.pages.dev%2Fjtv1%3Fid%3D1106&name=Star%20Sports%201%20HD",
+      "permanent": false
+    },
+    {
       "source": "/star1hindi",
       "destination": "https://22-yards-live.vercel.app/okjanu?src=https%3A%2F%2Fcxc45.pages.dev%2Fjtv1%3Fid%3D1108&name=Star%20Sports%201%20Hindi%20HD",
       "permanent": false
