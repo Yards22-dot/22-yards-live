@@ -25,10 +25,6 @@
     {
       "source": "/movie",
       "destination": "/movie/index.html"
-    },
-    {
-      "source": "/willow",
-      "destination": "/willow/index.html"
     }
   ]
 }
