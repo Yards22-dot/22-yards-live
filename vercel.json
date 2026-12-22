@@ -19,6 +19,11 @@
       "source": "/star2-hindi",
       "destination": "https://22-yards-live.vercel.app/okjanu?src=https%3A%2F%2Fcxc45.pages.dev%2Fjtv1%3Fid%3D1984&name=Star%20Sports%202%20Hindi%20HD",
       "permanent": false
+    },
+    {
+      "source": "/willow",
+      "destination": "https://22-yards-live.vercel.app/okjanu?src=https%3A%2F%2Fcxc45.pages.dev%2Fad%23watch%3Fid%3Dwillow_b0htsjdmr1%26stream_id%3D0&name=Willow",
+      "permanent": false
     }
   ],
   "rewrites": [
